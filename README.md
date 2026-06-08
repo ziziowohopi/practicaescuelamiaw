@@ -1,0 +1,2 @@
+# practicaescuelamiaw
+diagrama y documentacion 

@@ -1,0 +1,67 @@
+\documentclass[12pt, a4paper]{article}
+
+% Paquetes base
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx} % añadir las imágenes
+\usepackage{float}    % para fijar la posición de las imágenes 
+
+\geometry{a4paper, margin=2.5cm} 
+
+% --- PORTADA ---
+\title{Documentación de Base de Datos \\ \large Proceso de Ingeniería Inversa}
+\author{Zianya Yaocihuatl Angeles Soto \\ \small Tecnologías y Sistemas de la Información - UAM Cuajimalpa}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Introducción}
+El siguiente documento describe la estructura y el proceso de implementación relacional 
+de la base de datos \textbf{escuela}. 
+El sistema está diseñado de forma normalizada para gestionar la logística académica de 
+una institución escolar, involucrando el control de departamentos, profesores, 
+estudiantes, cursos, asignación de aulas, horarios de clases 
+y registro final de calificaciones.
+
+
+\section{Diagrama Entidad-Relación}
+El siguiente diagrama fue generado mediante PlantUML, ilustrando las entidades, 
+atributos y las relaciones.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{diagrama.puml.png}
+    \caption{Diagrama Entidad-Relación de la base de datos Escuela.}
+\end{figure}
+
+
+
+\section{Requerimientos de Información}
+Preguntas que el esquema de base de datos: \texttt{escuela} 
+
+\begin{enumerate}
+    \item ¿Cuáles son los estudiantes inscritos en el curso "Álgebra"?
+    \item ¿Qué cursos imparte el profesor Pedro Martínez?
+    \item ¿Cuántos estudiantes están inscritos en cada curso?
+    \item ¿Cuál es el promedio de notas por curso?
+    \item Lista de estudiantes con notas mayores a 8.0
+    \item ¿Qué cursos tienen más de una inscripción?
+    \item ¿Qué profesores pertenecen al departamento de 'Ingeniería'?
+    \item ¿Cuáles son los cursos programados los lunes?
+    \item ¿Qué aulas tienen una capacidad mayor a 25?
+    \item Lista de cursos con su aula y horario
+    \item ¿Qué estudiantes tiene la nota más alta y en qué cursos?
+    \item ¿Cuántos profesores hay por departamento?
+    \item ¿Qué cursos no tienen estudiantes inscritos?
+    \item ¿Qué estudiantes están inscritos en más de un curso?
+    \item ¿Cuál es el curso con menor promedio de notas?
+\end{enumerate}
+
+\end{document}

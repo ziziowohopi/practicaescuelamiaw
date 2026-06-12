@@ -1,4 +1,4 @@
 \babel@toc {spanish}{}\relax 
 \contentsline {section}{\numberline {1}Introducción}{2}{}%
 \contentsline {section}{\numberline {2}Diagrama Entidad-Relación}{2}{}%
-\contentsline {section}{\numberline {3}Requerimientos de Información}{2}{}%
+\contentsline {section}{\numberline {3}Requerimientos de Información}{3}{}%

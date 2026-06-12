@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.8)  8 JUN 2026 10:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.8)  12 JUN 2026 11:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"c:/Users/hobin/OneDrive/Desktop/Escuela/6to/base de datos/practica1/Documentacion.tex"
-(c:/Users/hobin/OneDrive/Desktop/Escuela/6to/base de datos/practica1/Documentacion.tex
+**"c:/Users/hobin/OneDrive/Desktop/Escuela/6to/base de datos/practicaescuelamiaw-main/practica1/Documentacion.tex"
+(c:/Users/hobin/OneDrive/Desktop/Escuela/6to/base de datos/practicaescuelamiaw-main/practica1/Documentacion.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (C:\Users\hobin\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
@@ -247,7 +247,113 @@ File: diagrama.puml.png Graphic file (type png)
 <use diagrama.puml.png>
 Package pdftex.def Info: diagrama.puml.png  used on input line 40.
 (pdftex.def)             Requested size: 455.24411pt x 370.91064pt.
- [2 <./diagrama.puml.png>] [3] (Documentacion.aux
+ [2 <./diagrama.puml.png>]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 54.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 54.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 54.
+<preg1.png, id=13, 319.94531pt x 225.84375pt>
+File: preg1.png Graphic file (type png)
+<use preg1.png>
+Package pdftex.def Info: preg1.png  used on input line 64.
+(pdftex.def)             Requested size: 386.96027pt x 273.15115pt.
+<preg2.png, id=15, 383.93437pt x 221.32687pt>
+File: preg2.png Graphic file (type png)
+<use preg2.png>
+Package pdftex.def Info: preg2.png  used on input line 81.
+(pdftex.def)             Requested size: 386.96027pt x 223.08582pt.
+ [3 <./preg1.png>]
+<3.png, id=21, 326.72063pt x 237.88875pt>
+File: 3.png Graphic file (type png)
+<use 3.png>
+Package pdftex.def Info: 3.png  used on input line 99.
+(pdftex.def)             Requested size: 455.24411pt x 331.46658pt.
+
+Overfull \hbox (29.3747pt too wide) in paragraph at lines 99--101
+[]
+ []
+
+[4 <./preg2.png>]
+<4.png, id=26, 282.30469pt x 269.50688pt>
+File: 4.png Graphic file (type png)
+<use 4.png>
+Package pdftex.def Info: 4.png  used on input line 117.
+(pdftex.def)             Requested size: 386.96027pt x 369.44424pt.
+ [5 <./3.png>]
+<5.png, id=31, 307.90031pt x 226.59656pt>
+File: 5.png Graphic file (type png)
+<use 5.png>
+Package pdftex.def Info: 5.png  used on input line 135.
+(pdftex.def)             Requested size: 386.96027pt x 284.80089pt.
+ [6 <./4.png>]
+<6.png, id=37, 264.99pt x 197.23688pt>
+File: 6.png Graphic file (type png)
+<use 6.png>
+Package pdftex.def Info: 6.png  used on input line 153.
+(pdftex.def)             Requested size: 386.96027pt x 288.04166pt.
+ [7 <./5.png>]
+Overfull \hbox (97.72684pt too wide) in paragraph at lines 160--167
+ [] 
+ []
+
+<7.png, id=43, 496.10344pt x 240.9pt>
+File: 7.png Graphic file (type png)
+<use 7.png>
+Package pdftex.def Info: 7.png  used on input line 169.
+(pdftex.def)             Requested size: 386.96027pt x 187.9049pt.
+[8 <./6.png> <./7.png>]
+<8.png, id=49, 281.55188pt x 207.77625pt>
+File: 8.png Graphic file (type png)
+<use 8.png>
+Package pdftex.def Info: 8.png  used on input line 186.
+(pdftex.def)             Requested size: 386.96027pt x 285.58382pt.
+<9.png, id=50, 188.95593pt x 237.88875pt>
+File: 9.png Graphic file (type png)
+<use 9.png>
+Package pdftex.def Info: 9.png  used on input line 202.
+(pdftex.def)             Requested size: 386.96027pt x 487.21407pt.
+ [9 <./8.png>]
+Overfull \hbox (94.26883pt too wide) in paragraph at lines 209--217
+ [] 
+ []
+
+<10.png, id=55, 499.8675pt x 255.20343pt>
+File: 10.png Graphic file (type png)
+<use 10.png>
+Package pdftex.def Info: 10.png  used on input line 219.
+(pdftex.def)             Requested size: 386.96027pt x 197.56644pt.
+[10 <./9.png>]
+<11.png, id=60, 341.77687pt x 204.01219pt>
+File: 11.png Graphic file (type png)
+<use 11.png>
+Package pdftex.def Info: 11.png  used on input line 239.
+(pdftex.def)             Requested size: 386.96027pt x 230.99803pt.
+ [11 <./10.png> <./11.png>]
+<12.png, id=66, 353.82187pt x 234.8775pt>
+File: 12.png Graphic file (type png)
+<use 12.png>
+Package pdftex.def Info: 12.png  used on input line 256.
+(pdftex.def)             Requested size: 386.96027pt x 256.87871pt.
+<13.png, id=67, 340.27126pt x 196.48407pt>
+File: 13.png Graphic file (type png)
+<use 13.png>
+Package pdftex.def Info: 13.png  used on input line 272.
+(pdftex.def)             Requested size: 386.96027pt x 223.4545pt.
+ [12 <./12.png>]
+<14.png, id=72, 353.06906pt x 207.02344pt>
+File: 14.png Graphic file (type png)
+<use 14.png>
+Package pdftex.def Info: 14.png  used on input line 290.
+(pdftex.def)             Requested size: 386.96027pt x 226.89883pt.
+ [13 <./13.png> <./14.png>]
+<15.png, id=79, 274.77657pt x 224.33812pt>
+File: 15.png Graphic file (type png)
+<use 15.png>
+Package pdftex.def Info: 15.png  used on input line 310.
+(pdftex.def)             Requested size: 386.96027pt x 315.95737pt.
+ [14 <./15.png>] (Documentacion.aux
 LaTeX Info: Redefining \. on input line 8.
 LaTeX Info: Redefining \% on input line 8.
 )
@@ -257,17 +363,17 @@ L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 3672 strings out of 467871
- 61740 string characters out of 5418377
- 483423 words of memory out of 5000000
- 32539 multiletter control sequences out of 15000+600000
- 630613 words of font info for 50 fonts, out of 8000000 for 9000
+ 3801 strings out of 467871
+ 63558 string characters out of 5418377
+ 483425 words of memory out of 5000000
+ 32662 multiletter control sequences out of 15000+600000
+ 633051 words of font info for 58 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,7n,65p,324b,365s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
-Output written on Documentacion.pdf (3 pages, 107297 bytes).
+ 57i,7n,65p,303b,365s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/hobin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
+Output written on Documentacion.pdf (14 pages, 301358 bytes).
 PDF statistics:
- 38 PDF objects out of 1000 (max. 8388607)
+ 110 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 6 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 81 words of extra memory for PDF output out of 10000 (max. 10000000)
 

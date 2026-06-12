@@ -6,8 +6,8 @@
 \usepackage{tabularx}
 \usepackage{booktabs}
 \usepackage{geometry}
-\usepackage{graphicx} % añadir las imágenes
-\usepackage{float}    % para fijar la posición de las imágenes 
+\usepackage{graphicx} 
+\usepackage{float}    
 
 \geometry{a4paper, margin=2.5cm} 
 
@@ -42,26 +42,274 @@ atributos y las relaciones.
 \end{figure}
 
 
+\vspace{1.5cm}
 
 \section{Requerimientos de Información}
-Preguntas que el esquema de base de datos: \texttt{escuela} 
 
 \begin{enumerate}
-    \item ¿Cuáles son los estudiantes inscritos en el curso "Álgebra"?
-    \item ¿Qué cursos imparte el profesor Pedro Martínez?
-    \item ¿Cuántos estudiantes están inscritos en cada curso?
-    \item ¿Cuál es el promedio de notas por curso?
-    \item Lista de estudiantes con notas mayores a 8.0
-    \item ¿Qué cursos tienen más de una inscripción?
-    \item ¿Qué profesores pertenecen al departamento de 'Ingeniería'?
-    \item ¿Cuáles son los cursos programados los lunes?
-    \item ¿Qué aulas tienen una capacidad mayor a 25?
-    \item Lista de cursos con su aula y horario
-    \item ¿Qué estudiantes tiene la nota más alta y en qué cursos?
-    \item ¿Cuántos profesores hay por departamento?
-    \item ¿Qué cursos no tienen estudiantes inscritos?
-    \item ¿Qué estudiantes están inscritos en más de un curso?
-    \item ¿Cuál es el curso con menor promedio de notas?
+    \item \textbf{¿Cuáles son los estudiantes inscritos en el curso "Álgebra"?} \\
+    Se requiere enlazar la tabla de estudiantes con la de cursos a través de la tabla intermedia de inscripciones 
+    (relación de muchos a muchos) y aplicar un filtro por el nombre específico de la materia.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT e.nombre, e.apellido} \\
+    \texttt{FROM estudiantes e} \\
+    \texttt{JOIN inscripciones i ON e.id = i.id\_estudiante} \\
+    \texttt{JOIN cursos c ON c.id = i.id\_curso} \\
+    \texttt{WHERE c.nombre = 'Algebra';} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \includegraphics[width=0.85\textwidth]{preg1.png}
+    \vspace{1.5cm}
+
+    
+    \vspace{2.0cm}
+    \item \textbf{¿Qué cursos imparte el profesor Pedro Martínez?} \\
+    Se asocian las tablas de cursos y profesores mediante la llave foránea del profesor, permitiendo filtrar los 
+    registros por el nombre y apellido del docente.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT c.nombre} \\
+    \texttt{FROM cursos c} \\
+    \texttt{JOIN profesores p ON c.id\_profesor = p.id} \\
+    \texttt{WHERE p.nombre = 'Pedro' AND p.apellido = 'Martínez';} \\
+    \hline
+    \end{tabular}
+    \includegraphics[width=0.85\textwidth]{preg2.png}
+    \end{center}
+
+
+    \item \textbf{¿Cuántos estudiantes están inscritos en cada curso?} \\
+    Requiere un agrupamiento por curso y el uso de una función de agregación para contar los alumnos inscritos, 
+    empleando un cruce izquierdo para incluir los cursos que no tengan alumnos.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT c.nombre, COUNT(i.id\_estudiante) AS cantidad} \\
+    \texttt{FROM cursos c} \\
+    \texttt{LEFT JOIN inscripciones i ON c.id = i.id\_curso} \\
+    \texttt{GROUP BY c.id;} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=\textwidth]{3.png}
+    \vspace{1.5cm}
+
+    \item \textbf{¿Cuál es el promedio de notas por curso?} \\
+    Se cruzan las tablas de cursos, inscripciones y notas para agrupar por asignatura y calcular el promedio 
+    aritmético de las calificaciones registradas.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT c.nombre, AVG(n.nota) AS promedio} \\
+    \texttt{FROM cursos c} \\
+    \texttt{JOIN inscripciones i ON c.id = i.id\_curso} \\
+    \texttt{JOIN notas n ON n.id\_inscripcion = i.id} \\
+    \texttt{GROUP BY c.nombre;} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{4.png}
+    \vspace{1.5cm}
+
+    \item \textbf{Lista de estudiantes con notas mayores a 8.0} \\
+    Implica relacionar los datos del alumno con sus notas finales y aplicar una condición de filtrado numérico 
+    mayor a un umbral específico.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT e.nombre, e.apellido, n.nota} \\
+    \texttt{FROM estudiantes e} \\
+    \texttt{JOIN inscripciones i ON e.id = i.id\_estudiante} \\
+    \texttt{JOIN notas n ON i.id = n.id\_inscripcion} \\
+    \texttt{WHERE n.nota $>$ 8.0;} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{5.png}
+    \vspace{1.5cm}
+
+    \item \textbf{¿Qué cursos tienen más de una inscripción?} \\
+    Se agrupan las inscripciones por curso y se aplica una restricción posterior al agrupamiento para mostrar 
+    solo aquellos que acumulen más de un registro.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT c.nombre, COUNT(i.id) AS total} \\
+    \texttt{FROM cursos c} \\
+    \texttt{JOIN inscripciones i ON c.id = i.id\_curso} \\
+    \texttt{GROUP BY c.id} \\
+    \texttt{HAVING total $>$ 1;} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{6.png}
+    \vspace{1.5cm}
+
+    \item \textbf{¿Qué profesores pertenecen al departamento de 'Ingeniería'?} \\
+    Consiste en un cruce directo entre profesores y departamentos utilizando la llave foránea correspondiente, 
+    filtrando por el nombre del departamento.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT nombre, apellido} \\
+    \texttt{FROM profesores} \\
+    \texttt{WHERE id\_departamento = (SELECT id FROM departamentos WHERE nombre = 'Ingenieria');} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{7.png}
+    \vspace{1.5cm}
+
+    \item \textbf{¿Cuáles son los cursos programados los lunes?} \\
+    Se conecta la tabla de cursos con sus horarios asignados y se filtra la búsqueda por la columna del día de 
+    la semana.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT c.nombre, h.hora\_inicio, h.hora\_fin} \\
+    \texttt{FROM horarios h} \\
+    \texttt{JOIN cursos c ON h.id\_curso = c.id} \\
+    \texttt{WHERE h.dia\_semana = 'Lunes';} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{8.png}
+    \vspace{1.5cm}
+
+    \item \textbf{¿Qué aulas tienen una capacidad mayor a 25?} \\
+    Es una consulta directa y simple a la tabla de aulas aplicando una condición de comparación mayor que sobre 
+    el atributo de capacidad.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT nombre, capacidad} \\
+    \texttt{FROM aulas} \\
+    \texttt{WHERE capacidad $>$ 25;} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{9.png}
+    \vspace{1.5cm}
+
+    \item \textbf{Lista de cursos con su aula y horario} \\
+    Requiere la proyección de datos distribuidos en tres tablas distintas (cursos, horarios y aulas) enlazadas 
+    secuencialmente por sus llaves foráneas.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT c.nombre AS curso, a.nombre AS aula, h.dia\_semana, h.hora\_inicio, h.hora\_fin} \\
+    \texttt{FROM horarios h} \\
+    \texttt{JOIN cursos c ON h.id\_curso = c.id} \\
+    \texttt{JOIN aulas a ON h.id\_aula = a.id;} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{10.png}
+    \vspace{1.5cm}
+
+    \item \textbf{¿Qué estudiantes tiene la nota más alta y en qué cursos?} \\
+    Se necesita evaluar de forma dinámica cuál es la calificación máxima en el sistema mediante una subconsulta,
+    para luego identificar qué alumnos la poseen y en qué materias.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT e.nombre, e.apellido, c.nombre AS curso, n.nota} \\
+    \texttt{FROM notas n} \\
+    \texttt{JOIN inscripciones i ON n.id\_inscripcion = i.id} \\
+    \texttt{JOIN estudiantes e ON i.id\_estudiante = e.id} \\
+    \texttt{JOIN cursos c ON i.id\_curso = c.id} \\
+    \texttt{ORDER BY n.nota DESC} \\
+    \texttt{LIMIT 1;} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{11.png}
+    \vspace{1.5cm}
+
+    \item \textbf{¿Cuántos profesores hay por departamento?} \\
+    Involucra agrupar los registros por departamento y realizar un conteo de las llaves primarias de los profesores 
+    asociados a cada uno.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT d.nombre AS departamento, COUNT(p.id) AS cantidad} \\
+    \texttt{FROM departamentos d} \\
+    \texttt{LEFT JOIN profesores p ON d.id = p.id\_departamento} \\
+    \texttt{GROUP BY d.id;} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{12.png}
+    \vspace{1.5cm}
+
+    \item \textbf{¿Qué cursos no tienen estudiantes inscritos?} \\
+    Se realiza una búsqueda de registros "huérfanos" identificando qué cursos devuelven un valor nulo al intentar 
+    cruzarlos con la tabla de inscripciones.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT nombre} \\
+    \texttt{FROM cursos} \\
+    \texttt{WHERE id NOT IN (SELECT id\_curso FROM inscripciones);} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{13.png}
+    \vspace{1.5cm}
+
+    \item \textbf{¿Qué estudiantes están inscritos en más de un curso?} \\
+    Se agrupan las inscripciones por cada alumno y se condiciona el resultado para mostrar solo a los estudiantes 
+    cuyo conteo de materias sea superior a uno.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT e.nombre, e.apellido, COUNT(i.id\_curso) AS cursos} \\
+    \texttt{FROM estudiantes e} \\
+    \texttt{JOIN inscripciones i ON e.id = i.id\_estudiante} \\
+    \texttt{GROUP BY e.id} \\
+    \texttt{HAVING cursos $>$ 1;} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{14.png}
+    \vspace{1.5cm}
+
+    \item \textbf{¿Cuál es el curso con menor promedio de notas?} \\
+    Se obtienen los promedios de calificación por asignatura, se ordenan los resultados de forma ascendente 
+    (de menor a mayor) y se limita la salida al primer registro.
+    \begin{center}
+    \begin{tabular}{|l|}
+    \hline
+    \texttt{SELECT c.nombre, AVG(n.nota) AS promedio} \\
+    \texttt{FROM cursos c} \\
+    \texttt{JOIN inscripciones i ON c.id = i.id\_curso} \\
+    \texttt{JOIN notas n ON i.id = n.id\_inscripcion} \\
+    \texttt{GROUP BY c.id} \\
+    \texttt{ORDER BY promedio ASC} \\
+    \texttt{LIMIT 1;} \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \vspace{0.5cm}
+    \includegraphics[width=0.85\textwidth]{15.png}
+    \vspace{1.5cm}
+
 \end{enumerate}
 
 \end{document}
